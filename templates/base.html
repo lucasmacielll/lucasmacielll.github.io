@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ profile.name }}{% endblock %}</title>
+<meta name="description" content="{% block description %}{{ profile.name }} — Solutions Analyst at Capgemini working on Azure infrastructure, Kubernetes and observability.{% endblock %}">
+<meta name="author" content="{{ profile.name }}">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="{% block og_title %}{{ profile.name }}{% endblock %}">
+<meta property="og:site_name" content="{{ profile.name }}">
+<meta name="twitter:card" content="summary">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230E1116'/><circle cx='16' cy='16' r='5' fill='%23F0A030'/></svg>">
+</head>
+<body>
+
+<a class="skiplink" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <a class="topbar__mark" href="{{ url_for('index') }}">
+    <span class="dot" aria-hidden="true"></span>
+    <span class="topbar__name">{{ profile.name }}</span>
+  </a>
+  <nav class="topbar__nav" aria-label="Sections">
+    <a href="{{ url_for('index') }}#focus">Focus</a>
+    <a href="{{ url_for('index') }}#work">Work</a>
+    <a href="{{ url_for('index') }}#now">Now</a>
+    <a href="{{ url_for('index') }}#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+
+<footer class="foot">
+  <p>© <span id="year">2026</span> {{ profile.name }}</p>
+  <p>Built with Flask and Frozen-Flask. Served as flat files.</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

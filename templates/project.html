@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}{{ project.title }} — {{ profile.name }}{% endblock %}
+{% block description %}{{ project.summary }}{% endblock %}
+{% block og_title %}{{ project.title }}{% endblock %}
+
+{% block main %}
+
+<article class="doc">
+
+  <header class="doc__head reveal">
+    <p class="eyebrow">{{ project.date }}</p>
+    <h1 class="doc__title">{{ project.title }}</h1>
+    <p class="doc__summary">{{ project.summary }}</p>
+    <ul class="chips">
+      {% for tech in project.stack %}<li>{{ tech }}</li>{% endfor %}
+    </ul>
+    <p class="doc__repo">
+      <a href="{{ project.repo }}" rel="noopener">{{ project.repo_name }} on GitHub →</a>
+    </p>
+  </header>
+
+  {% for section in project.sections %}
+  <section class="doc__section reveal">
+    <h2 class="doc__h2">{{ section.heading }}</h2>
+
+    {% for para in section.get('paragraphs', []) %}
+    <p>{{ para }}</p>
+    {% endfor %}
+
+    {% if section.numbered %}
+    <ol class="doc__ol">
+      {% for step in section.numbered %}<li>{{ step }}</li>{% endfor %}
+    </ol>
+    {% endif %}
+
+    {% if section.list %}
+    <ul class="doc__ul">
+      {% for entry in section.list %}<li>{{ entry }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+
+    {% if section.code %}
+    <figure class="code">
+      <figcaption>{{ section.code.caption }}</figcaption>
+      <pre><code>{{ section.code.text }}</code></pre>
+    </figure>
+    {% endif %}
+  </section>
+  {% endfor %}
+
+  <nav class="doc__next reveal" aria-label="Next project">
+    <p class="doc__next-label">Next</p>
+    <a href="{{ url_for('project', slug=nxt.slug) }}">{{ nxt.title }} →</a>
+    <p class="doc__back"><a href="{{ url_for('index') }}">← Back to everything</a></p>
+  </nav>
+
+</article>
+
+{% endblock %}

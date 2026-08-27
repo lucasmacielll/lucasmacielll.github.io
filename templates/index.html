@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block main %}
+
+<section class="hero" id="top">
+  <div class="hero__lede reveal">
+    <p class="eyebrow">{{ profile.role }} — {{ profile.company }}</p>
+    <h1 class="hero__name">Lucas<br><span class="hero__name-alt">Maciel</span></h1>
+    <p class="hero__thesis">{{ profile.intro }}</p>
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="#work">Read the work</a>
+      <a class="btn" href="{{ profile.github_url }}" rel="noopener">GitHub</a>
+    </div>
+  </div>
+
+  <aside class="panel reveal" aria-label="Current status">
+    <p class="panel__head"><span class="pulse" aria-hidden="true"></span> Current status</p>
+    <dl class="panel__rows">
+      {% for label, value in profile.status %}
+      <div class="prow"><dt>{{ label }}</dt><dd>{{ value|safe }}</dd></div>
+      {% endfor %}
+    </dl>
+  </aside>
+</section>
+
+<section class="section" id="focus">
+  <div class="section__head reveal">
+    <p class="eyebrow">Focus</p>
+    <h2 class="section__title">Three tracks, and nothing else</h2>
+    <p class="section__note">
+      I cut the list down to three areas because spreading thinner wasn't getting
+      me anywhere. They stack: you can't run a platform you can't architect, and
+      you can't automate what you can't run.
+    </p>
+  </div>
+
+  <div class="tracks">
+    {% for track in tracks %}
+    <article class="track reveal">
+      <p class="track__tag">{{ track.label }}</p>
+      <h3 class="track__title">{{ track.title }}</h3>
+      <p class="track__body">{{ track.body }}</p>
+      <ul class="chips">
+        {% for tech in track.stack %}<li>{{ tech }}</li>{% endfor %}
+      </ul>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section" id="work">
+  <div class="section__head reveal">
+    <p class="eyebrow">Work</p>
+    <h2 class="section__title">Things I built and wrote down</h2>
+    <p class="section__note">
+      Newest first. Every one of these has a full write-up, including what went
+      wrong on the way.
+    </p>
+  </div>
+
+  <ol class="work">
+    {% for item in projects %}
+    <li class="item reveal">
+      <p class="item__date">{{ item.date }}</p>
+      <div class="item__body">
+        <h3 class="item__title">
+          <a href="{{ url_for('project', slug=item.slug) }}">{{ item.title }}</a>
+        </h3>
+        <p class="item__desc">{{ item.summary }}</p>
+        <ul class="chips">
+          {% for tech in item.stack %}<li>{{ tech }}</li>{% endfor %}
+        </ul>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+
+  <div class="earlier reveal">
+    <p class="earlier__head">Earlier, from studying at FIAP</p>
+    <ul class="earlier__list">
+      {% for item in earlier %}
+      <li>
+        <a href="{{ item.url }}" rel="noopener">{{ item.name }}</a>
+        <span class="earlier__year">{{ item.year }}</span>
+        <span class="earlier__note">{{ item.note }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="now">
+  <div class="section__head reveal">
+    <p class="eyebrow">Now</p>
+    <h2 class="section__title">What I'm on at the moment</h2>
+  </div>
+  <div class="now reveal">
+    {% for para in now %}<p>{{ para }}</p>{% endfor %}
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="section__head reveal">
+    <p class="eyebrow">Contact</p>
+    <h2 class="section__title">Get in touch</h2>
+    <p class="section__note">
+      Happy to talk about cloud infrastructure, reliability work, or anything on
+      this page.
+    </p>
+  </div>
+  <ul class="links reveal">
+    <li>
+      <a href="{{ profile.linkedin_url }}" rel="noopener">
+        <span class="links__label">LinkedIn</span>
+        <span class="links__val">{{ profile.linkedin }}</span>
+      </a>
+    </li>
+    <li>
+      <a href="{{ profile.github_url }}" rel="noopener">
+        <span class="links__label">GitHub</span>
+        <span class="links__val">{{ profile.github }}</span>
+      </a>
+    </li>
+  </ul>
+</section>
+
+{% endblock %}
